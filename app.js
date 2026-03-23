@@ -27,6 +27,11 @@ app.use("/", require("./routes/home"));
 app.use("/", require("./routes/follow"));
 app.use("/", require("./routes/upload"));
 
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ message: err.message });
+});
+
 app.listen(5001, () => {
     console.log("Server started on Port 5001");
 });
